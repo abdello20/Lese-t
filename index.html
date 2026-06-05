@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Reading Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- PWA / Home Screen Icon -->
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUmVhZGluZyBUcmFja2VyIiwic2hvcnRfbmFtZSI6Ikxlc2UtVHJhY2tlciIsImRlc2NyaXB0aW9uIjoiTXVsdGlsaW5ndWFsIHJlYWRpbmcgcHJvZ3Jlc3MgdHJhY2tlciIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2YwZThkOCIsInRoZW1lX2NvbG9yIjoiI2EwNjgyMCIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IbYW05eWFXNW5JSFpoWlhka2IzZzlJakFnTUNBMU1USWdOVEV5SWo0OGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWo0OGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWpFd01DSWdabWxzYkQwaUkyRXdOamd5TUNJvlBqeHdZWFJvSUdROUlrMHlOVFlnTVRRNElFTXlNVFlnTVRJMElERTBPQ0F4TWpZZ09UWWdNVFF6SUVNNE15QXhORGdnTnpnZ01UVTRJRGM0SURFM01pQk1OemdnTXpZNElFTTNPQ0F6T0RJZ09Ea2dNemg0SURFd01pQXpPRE1nUXpFMU1DQXpOallnTWpBNElETTJPQ0F5TlRZZ016a3dJRU16TURRZ016WTRJRE0yTWlBek5qWWdOREV3SURNNE15YkROREl6SURNNE9DQTBNelFnTXpneUlEUXpOQ0F6TmpnZ1REUXpOQ0F4TnpJZ1F6UXpOQ0F4TlRnZ05ESTVJREUwT0NBME1UWWdNVFF6SUVNek5qUWdNVEkySURJNU5pQXhNalFnTWpVMklERTBPRm9pSUdacGJHdzlJaU5tWVdZMVpXTWlMejQ4YkdsdVpTQjRNVDBpTWpVMklpQjVNVDBpTVRRNElpQjRNajBpTWpVMklpQjVNajBpTWprd0lpQnpkSEp2YTJVOUlpTmtOR0U0TldFaUlITjBjbTlyWlMxM2FXUjBhRDBpTVRBaUx6NDhiR2x1WlNCNE1UMGlNVEV5SWlCNU1UMGlNVGs0SWlCNE1qMGlNm1WallYQTlJbkp2ZFc1a0lpOCtQR3hwYm1VZ2VERTlJakk0TUNJZ2VURTlJakl5TkNJZ2VESTlJalF3TUNJZ2VUSTlJakl6TUNJZ2MzUnliMnRsUFNJall6ZzVNVE5oSWlCemRHbHVaV05oY0QwaUNtOTFibVFpTHo0OGJHbHVaV05oY0QwaWNtOTFibVFpTHo0OGJHbHVaV05oY0QwaWNtOTFibVFpTHo0OGJHbHVaU0I0TVQwaU1qZ3dJaUI1TVQwaU16RTNJaUI0TWowaU16ZzFJaUI1TWowaU16SXdJaUJ6ZEhKdmEyVTlJaU5qT0RreE0yRWlJSE4wY205clpTMTNhV1IwYUQwaU9DSWdjM1J5YjJ0bExXeHBibVZqWVhBOUluJnZkVzVrSWk4K1BDOXpkbWMrIiwic2l6ZXMiOiI1MTJ4NTEyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwiLCJwdXJwb3NlIjoiYW55IG1hc2thYmxlIn1dfQ==" />
+  <style>
+    :root {
+      --bg:     #f0e8d8;
+      --card:   #faf5ec;
+      --warm:   #a06820;
+      --warm-d: #c8913a;
+      --ink:    #2a1f10;
+      --muted:  #8a6a40;
+      --muted-l:#b89060;
+      --border: rgba(160,104,32,0.2);
+      --stat:   #f4ede0;
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --num:    'Inter', system-ui, -apple-system, sans-serif;
+      --ui:     'Amiri', serif;
+    }
+    html[dir="ltr"] { --ui: 'Inter', system-ui, -apple-system, sans-serif; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 85% 85%, rgba(160,104,32,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 15% 10%, rgba(160,104,32,0.06) 0%, transparent 60%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1rem; font-family: var(--ui);
+    }
+
+    body::before {
+      content:''; position:fixed; inset:-50%; width:200%; height:200%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
+      animation:grain 8s steps(10) infinite; pointer-events:none; z-index:0;
+    }
+
+    .ornament-rule { margin:0.6rem 0 0.75rem; width:100%; }
+    .ornament-rule svg { width:100%; height:18px; display:block; }
+    @keyframes grain {
+      0%,100%{transform:translate(0,0)} 10%{transform:translate(-2%,-3%)} 20%{transform:translate(3%,1%)}
+      30%{transform:translate(-1%,4%)} 40%{transform:translate(4%,-1%)} 50%{transform:translate(-3%,2%)}
+      60%{transform:translate(2%,3%)} 70%{transform:translate(-4%,0%)} 80%{transform:translate(1%,-4%)} 90%{transform:translate(3%,-2%)}
+    }
+
+    .card {
+      position:relative; z-index:1; width:100%; max-width:420px;
+      background:var(--card); border:1px solid var(--border); border-radius:16px;
+      padding:1.25rem 1.25rem 1.25rem;
+      box-shadow:0 0 0 1px rgba(160,104,32,0.08), 0 20px 50px rgba(42,31,16,0.12),
+                 0 4px 12px rgba(42,31,16,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+      animation:rise 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes rise { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .card::before {
+      content:''; position:absolute;
+      inset-inline-start:0; top:10%; bottom:10%; width:2px;
+      background:linear-gradient(180deg,transparent,var(--warm-d) 30%,var(--warm-d) 70%,transparent);
+      border-radius:99px; opacity:0.6;
+    }
+
+    .top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem; gap:0.75rem; }
+    .settings-btn {
+      display:flex; align-items:center; gap:0.35rem;
+      background:var(--stat); border:1px solid var(--border); border-radius:10px;
+      color:var(--muted); cursor:pointer; font-family:var(--ui); font-size:0.78rem;
+      padding:0.45rem 0.75rem; transition:all 0.2s; white-space:nowrap;
+    }
+    .settings-btn .s-icon { font-size:0.9rem; transition:transform 0.3s; display:inline-block; }
+    .settings-btn:hover { color:var(--warm); border-color:rgba(160,104,32,0.4); background:rgba(160,104,32,0.06); }
+    .settings-btn:hover .s-icon { transform:rotate(45deg); }
+    .settings-btn.active { color:var(--warm); border-color:rgba(160,104,32,0.5); background:rgba(160,104,32,0.08); }
+    .settings-btn.active .s-icon { transform:rotate(90deg); }
+    .share-btn {
+      display:flex; align-items:center; gap:0.35rem;
+      background:var(--warm); border:none; border-radius:10px;
+      color:#faf5ec; cursor:pointer; font-family:var(--ui); font-size:0.78rem;
+      padding:0.45rem 0.75rem; transition:all 0.2s; white-space:nowrap;
+    }
+    .share-btn:hover { background:#8a5818; }
+    .share-btn-full { width:100%; justify-content:center; margin-top:0.75rem; border-radius:10px; font-size:0.82rem; }
+
+    .eyebrow { font-family:var(--ui); font-size:0.85rem; color:var(--warm); margin-bottom:0.5rem; opacity:0.8; }
+    .title   { font-family:var(--ui); font-size:1.7rem; font-weight:700; color:var(--ink); line-height:1.2; text-align:end; flex:1; }
+    .title em { font-style:italic; color:var(--warm); font-weight:400; }
+    html[dir="ltr"] .title { font-family:var(--serif); }
+
+    .toast {
+      position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(10px);
+      background:var(--ink); color:#faf5ec; font-family:var(--ui); font-size:0.82rem;
+      padding:0.65rem 1.2rem; border-radius:10px; opacity:0; pointer-events:none;
+      transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); white-space:nowrap; z-index:999;
+    }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    .settings-overlay {
+      position:fixed; inset:0; z-index:200;
+      background:rgba(42,31,16,0.45);
+      backdrop-filter:blur(3px);
+      display:none; align-items:flex-start; justify-content:center;
+      padding:1rem; overflow-y:auto;
+    }
+    .settings-overlay.open { display:flex; }
+    .settings-panel {
+      background:var(--card); border:1px solid var(--border); border-radius:16px;
+      padding:1.5rem; width:100%; max-width:420px; margin-top:3.5rem;
+      box-shadow:0 24px 60px rgba(42,31,16,0.25);
+      animation:fadeIn 0.2s ease; position:relative;
+    }
+    .settings-close {
+      position:absolute; top:0.75rem; inset-inline-end:0.75rem;
+      background:none; border:none; cursor:pointer;
+      font-size:1.2rem; color:var(--muted-l); line-height:1;
+      padding:0.2rem 0.4rem; border-radius:6px; transition:all 0.15s;
+    }
+    .settings-close:hover { color:var(--warm); background:rgba(160,104,32,0.08); }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+    .settings-title { font-family:var(--ui); font-size:0.85rem; color:var(--muted); margin-bottom:1rem; text-align:center; }
+    .settings-grid  { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem; margin-bottom:1rem; }
+    .settings-field label { display:block; font-family:var(--ui); font-size:0.75rem; color:var(--muted); margin-bottom:0.4rem; text-align:center; }
+    .settings-field.step-field label { color:var(--warm); }
+    .settings-field.step-field .settings-input { border-color:rgba(160,104,32,0.35); }
+    .settings-input {
+      width:100%; background:var(--card); border:1px solid var(--border); border-radius:10px;
+      color:var(--ink); font-family:var(--serif); font-size:1.4rem; font-weight:600;
+      padding:0.45rem 0.6rem; outline:none; text-align:center; transition:border-color 0.2s; direction:ltr;
+    }
+    .settings-input:focus { border-color:rgba(160,104,32,0.5); }
+
+    .lang-section { margin-bottom:1rem; }
+    .lang-lbl { font-family:var(--ui); font-size:0.75rem; color:var(--muted); text-align:center; margin-bottom:0.5rem; }
+    .lang-row { display:flex; gap:0.4rem; justify-content:center; direction:ltr; flex-wrap:wrap; }
+    .lang-btn {
+      background:var(--card); border:1px solid var(--border); border-radius:10px;
+      color:var(--muted); font-family:'Inter',system-ui,sans-serif; font-size:0.75rem; font-weight:600;
+      padding:0.35rem 0.65rem; cursor:pointer; transition:all 0.18s; letter-spacing:0.03em;
+    }
+    .lang-btn:hover { color:var(--warm); border-color:rgba(160,104,32,0.4); }
+    .lang-btn.active { background:var(--warm); color:#faf5ec; border-color:var(--warm); }
+
+    .settings-divider {
+      display:flex; align-items:center; gap:0.5rem; margin:0.75rem 0 0.6rem;
+    }
+    .settings-divider span { font-family:var(--ui); font-size:0.72rem; color:var(--muted-l); white-space:nowrap; }
+    .settings-divider::before, .settings-divider::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    .settings-apply {
+      width:100%; background:var(--warm); color:#faf5ec; border:none; border-radius:10px;
+      font-family:var(--ui); font-size:0.9rem; padding:0.7rem; cursor:pointer; transition:all 0.18s;
+    }
+    .settings-apply:hover { background:#8a5818; }
+    .settings-note { font-family:var(--ui); font-size:0.72rem; color:var(--muted-l); margin-top:0.6rem; text-align:center; }
+
+    .rule { display:flex; align-items:center; gap:0.75rem; margin:1.25rem 0; }
+    .rule::before,.rule::after { content:''; flex:1; height:1px; background:var(--border); }
+    .rule-dot { width:4px; height:4px; background:var(--warm-d); border-radius:50%; opacity:0.5; }
+
+    .counter-today-row {
+      display:grid; grid-template-columns:1fr 1px 1fr;
+      margin-bottom:1rem;
+      background:var(--stat); border:1px solid var(--border); border-radius:10px; overflow:hidden;
+    }
+    .counter-display {
+      text-align:center; margin-bottom:0; padding:0.75rem 0.5rem;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+    }
+    .counter-today-divider { background:var(--border); }
+    .counter-num { font-family:var(--num); font-size:2.8rem; font-weight:700; color:var(--ink);
+      line-height:1; letter-spacing:-0.02em;
+      font-variant-numeric:lining-nums tabular-nums;
+      font-feature-settings:"lnum" 1,"tnum" 1; }
+    .counter-num.pop { animation:pop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .counter-sep   { font-family:var(--num); font-size:1.3rem; color:var(--muted-l); font-weight:400; }
+    .counter-total { font-family:var(--num); font-size:0.95rem; color:var(--muted-l); font-weight:400; }
+    .counter-label { font-family:var(--ui); font-size:0.75rem; color:var(--muted); margin-bottom:0.4rem; width:100%; text-align:center; }
+    .counter-row   { display:flex; align-items:center; justify-content:center; gap:0.3rem; direction:ltr; width:100%; }
+    .today-mini {
+      text-align:center; flex-shrink:0; padding:0.75rem 0.5rem;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+    }
+    .today-mini .lbl { font-family:var(--ui); font-size:0.75rem; color:var(--muted); margin-bottom:0.4rem; width:100%; text-align:center; }
+    .today-mini .today-pages {
+      font-family:var(--num); font-size:2rem; font-weight:700; color:var(--ink);
+      line-height:1; letter-spacing:-0.02em; font-variant-numeric:lining-nums tabular-nums;
+      font-feature-settings:"lnum" 1,"tnum" 1;
+      direction:ltr; display:block; width:100%; text-align:center;
+    }
+    .done-banner-inline { text-align:center; flex:1; padding:0.75rem 0.5rem; }
+    .done-banner-inline .done-title { font-size:1.4rem; }
+    .done-banner-inline .done-sub   { font-size:0.78rem; }
+
+    .progress-section { margin-bottom:1.75rem; }
+    .progress-meta { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.75rem; }
+    .progress-lbl  { font-family:var(--ui); font-size:0.82rem; color:var(--muted); }
+    .progress-pct  { font-family:var(--num); font-size:1.15rem; font-weight:700; color:var(--warm); direction:ltr; }
+    .track {
+      height:8px; direction:ltr;
+      background:rgba(160,104,32,0.12); border-radius:99px; overflow:hidden; position:relative;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .fill {
+      height:100%; float:left; background:var(--warm); border-radius:99px;
+      transition:width 0.75s cubic-bezier(0.34,1.56,0.64,1); position:relative;
+      box-shadow:0 0 6px rgba(160,104,32,0.35);
+    }
+    .fill::after {
+      content:''; position:absolute; right:-1px; top:50%; transform:translateY(-50%);
+      width:13px; height:13px; background:var(--warm-d); border-radius:50%;
+      box-shadow:0 0 8px rgba(160,104,32,0.5);
+    }
+
+    .finish-row {
+      display:flex; align-items:center; justify-content:center; gap:0.5rem;
+      margin-bottom:0.6rem; padding:0.6rem 1rem;
+      background:var(--stat); border:1px solid var(--border); border-radius:10px;
+    }
+    .finish-icon { font-size:1rem; }
+    .finish-lbl  { font-family:var(--ui); font-size:0.82rem; color:var(--muted); }
+    .finish-val  { font-family:var(--num); font-size:1.1rem; font-weight:700; color:var(--ink); }
+
+    .stats {
+      display:grid; grid-template-columns:1fr 1px 1fr; margin-bottom:0.75rem;
+      background:var(--stat); border:1px solid var(--border); border-radius:10px; overflow:hidden;
+    }
+    .stat-divider { background:var(--border); }
+    .stat     { padding:1rem; text-align:center; }
+    .stat-val { font-family:var(--num); font-size:2rem; font-weight:700; color:var(--ink); line-height:1; margin-bottom:0.3rem; direction:ltr; }
+    .stat-lbl { font-family:var(--ui); font-size:0.75rem; color:var(--muted); }
+
+    .btn-status-share {
+      width:100%; display:flex; align-items:center; justify-content:center; gap:0.5rem;
+      background:transparent; border:1px solid var(--border); border-radius:10px;
+      color:var(--muted); font-family:var(--ui); font-size:0.82rem;
+      padding:0.65rem; cursor:pointer; transition:all 0.18s; margin-bottom:0.75rem;
+    }
+    .btn-status-share:hover { color:var(--warm); border-color:rgba(160,104,32,0.4); background:rgba(160,104,32,0.05); }
+
+    .custom-section { margin-bottom:1.25rem; border:1px solid var(--border); border-radius:10px; }
+    .custom-toggle {
+      width:100%; background:var(--stat); border:none; padding:0.7rem 1rem;
+      display:flex; align-items:center; justify-content:space-between;
+      cursor:pointer; color:var(--muted); font-family:var(--ui); font-size:0.82rem; transition:all 0.18s;
+    }
+    .custom-toggle:hover { color:var(--warm); background:rgba(160,104,32,0.06); }
+    .arrow { transition:transform 0.25s; display:inline-block; }
+    .custom-toggle.open .arrow { transform:rotate(180deg); }
+    .custom-body  { display:none; padding:0.5rem 0.75rem 0.75rem; background:var(--stat); border-top:1px solid var(--border); overflow:hidden; }
+    .custom-body.open { display:block; }
+    .custom-row   { display:flex; gap:0.5rem; align-items:stretch; direction:ltr; width:100%; box-sizing:border-box; }
+    .btn-custom {
+      flex-shrink:0; width:5.5rem; background:rgba(160,104,32,0.1); border:1px solid rgba(160,104,32,0.3); border-radius:10px;
+      color:var(--warm); font-family:var(--ui); font-size:0.9rem; font-weight:600;
+      padding:0.55rem 0.5rem; cursor:pointer; white-space:nowrap; transition:all 0.18s;
+    }
+    .custom-input {
+      flex:1; min-width:0; background:var(--card); border:1px solid var(--border); border-radius:10px;
+      color:var(--ink); font-family:var(--num); font-size:1.4rem; font-weight:700;
+      padding:0.5rem 0.5rem; outline:none; text-align:center; transition:border-color 0.2s; direction:ltr;
+    }
+    .custom-input:focus { border-color:rgba(160,104,32,0.5); }
+    .custom-input::placeholder { color:var(--muted-l); font-size:1rem; font-style:italic; font-weight:300; }
+    .custom-hint { font-family:var(--ui); font-size:0.75rem; color:var(--muted); margin-top:0.5rem; }
+    .btn-custom:hover { background:rgba(160,104,32,0.18); }
+
+    .btn-row { display:grid; grid-template-columns:1fr 3fr 1fr; gap:0.5rem; direction:ltr; }
+    .btn { border:none; border-radius:10px; cursor:pointer; transition:background 0.18s; padding:0.9rem 0.75rem; }
+    .btn:active { opacity:0.85; }
+    .btn-main { background:var(--warm); color:#faf5ec; font-family:var(--ui); font-size:0.9rem; }
+    .btn-main:hover { background:#8a5818; }
+    .btn-main:disabled { opacity:0.25; cursor:not-allowed; }
+    .btn-label { cursor:default; pointer-events:none; }
+    .btn-label:hover { background:var(--warm); }
+    .btn-side {
+      background:var(--stat); border:1px solid var(--border); color:var(--muted);
+      font-size:1.4rem; font-weight:300; display:flex; align-items:center; justify-content:center; line-height:1;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+    .btn-side:hover { border-color:rgba(160,104,32,0.4); color:var(--warm); background:rgba(160,104,32,0.06); }
+    .btn-side:active { transform:translateY(1px); box-shadow:none; }
+    .btn-side:disabled { opacity:0.18; cursor:not-allowed; }
+
+    .done-title  { font-family:var(--ui); font-size:2rem; font-weight:700; color:var(--warm); margin-bottom:0.35rem; }
+    .done-sub    { font-family:var(--ui); font-size:0.85rem; color:var(--muted); }
+
+    .save-hint {
+      text-align:center; margin-top:1.25rem; font-family:var(--ui); font-size:0.72rem;
+      color:var(--muted-l); opacity:0; transition:opacity 0.4s;
+    }
+    .save-hint.show { opacity:1; }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <div class="top-bar">
+    <button class="settings-btn" id="settingsBtn" onclick="toggleSettings()">
+      <span class="s-icon">⚙</span>
+      <span id="settingsBtnTxt">الإعدادات</span>
+    </button>
+    <h1 class="title"><span id="titleMain">متتبّع</span> <em id="titleEm">القراءة</em></h1>
+  </div>
+
+  <!-- Settings Overlay -->
+  <div class="settings-overlay" id="settingsOverlay" onclick="overlayClose(event)">
+    <div class="settings-panel" id="settingsPanel">
+      <button class="settings-close" onclick="toggleSettings()">✕</button>
+      <p class="settings-title" id="settingsPanelTitle">إعدادات الكتاب</p>
+      <div class="lang-section">
+        <p class="lang-lbl" id="labelLang">اللغة</p>
+        <div class="lang-row">
+          <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+          <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+          <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+          <button class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-field">
+          <label id="labelCurrent">الصفحة الحالية</label>
+          <input class="settings-input" type="number" id="inputSeite" min="0" />
+        </div>
+        <div class="settings-field">
+          <label id="labelTotal">آخر صفحة</label>
+          <input class="settings-input" type="number" id="inputTotal" min="1" />
+        </div>
+        <div class="settings-field step-field">
+          <label id="labelStep">صفحات يومياً</label>
+          <input class="settings-input" type="number" id="inputStep" min="1" />
+        </div>
+      </div>
+
+      <!-- Personal info -->
+      <div class="settings-divider"><span id="labelPersonal">معلومات شخصية</span></div>
+      <div class="settings-grid" style="grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+        <div class="settings-field">
+          <label id="labelName">الاسم</label>
+          <input class="settings-input" type="text" id="inputName" style="font-family:var(--ui);font-size:1rem;" />
+        </div>
+        <div class="settings-field">
+          <label id="labelGroup">الصحبة</label>
+          <input class="settings-input" type="text" id="inputGroup" style="font-family:var(--ui);font-size:1rem;" />
+        </div>
+      </div>
+      
+      <button class="settings-apply" id="applyBtn" onclick="applySettings()">تطبيق</button>
+      <p class="settings-note" id="settingsNote"></p>
+      <button class="share-btn share-btn-full" onclick="shareLink()" id="shareBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span id="shareBtnTxt">App teilen</span>
+      </button>
+    </div>
+  </div><!-- end settings-overlay -->
+
+  <div class="ornament-rule">
+    <svg viewBox="0 0 300 18" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <line x1="0" y1="9" x2="113" y2="9" stroke="#c8913a" stroke-width="0.7" opacity="0.55"/>
+      <circle cx="118" cy="9" r="1.8" fill="#c8913a" opacity="0.65"/>
+      <circle cx="123" cy="9" r="1.8" fill="#c8913a" opacity="0.65"/>
+      <circle cx="128" cy="9" r="1.8" fill="#c8913a" opacity="0.65"/>
+      <rect x="140" y="3" width="12" height="12" transform="rotate(45 146 9)" fill="#faf5ec" stroke="#c8913a" stroke-width="1.3" opacity="0.9"/>
+      <rect x="143" y="6" width="6" height="6" transform="rotate(45 146 9)" fill="#c8913a" opacity="0.7"/>
+      <circle cx="163" cy="9" r="1.8" fill="#c8913a" opacity="0.65"/>
+      <circle cx="168" cy="9" r="1.8" fill="#c8913a" opacity="0.65"/>
+      <circle cx="173" cy="9" r="1.8" fill="#c8913a" opacity="0.65"/>
+      <line x1="178" y1="9" x2="300" y2="9" stroke="#c8913a" stroke-width="0.7" opacity="0.55"/>
+    </svg>
+  </div>
+
+  <div class="counter-today-row">
+    <div class="counter-display">
+      <p class="counter-label" id="counterLabel">الصفحة الحالية</p>
+      <div class="counter-row">
+        <span class="counter-num" id="seiteNum">—</span>
+        <span class="counter-sep">/</span>
+        <span class="counter-total" id="totalNum">—</span>
+      </div>
+    </div>
+    <div class="counter-today-divider"></div>
+    <div class="today-mini" id="todayBlock" style="display:none">
+      <p class="lbl" id="todayLblEl">اقرأ اليوم</p>
+      <p class="today-pages" id="todayPages">—</p>
+    </div>
+    <div class="done-banner-inline" id="doneBanner" style="display:none">
+      <p class="done-title" id="doneTitleEl">أحسنت! 🎉</p>
+      <p class="done-sub" id="doneSubEl">لقد أنهيت الكتاب كاملاً</p>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-meta">
+      <span class="progress-lbl" id="progressLblEl">نسبة التقدّم</span>
+      <span class="progress-pct" id="pctLabel">0 %</span>
+    </div>
+    <div class="track"><div class="fill" id="fillBar" style="width:0%"></div></div>
+  </div>
+
+  <!-- Finish date card -->
+  <div class="finish-row" id="finishRow" style="display:none">
+    <span class="finish-icon">📅</span>
+    <span class="finish-lbl" id="finishLblEl">—</span>
+    <span class="finish-val" id="finishDateEl">—</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-val" id="leftVal">—</p>
+      <p class="stat-lbl" id="leftLblEl">صفحات متبقية</p>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <p class="stat-val" id="daysVal">—</p>
+      <p class="stat-lbl" id="daysLblEl">أيام حتى النهاية</p>
+    </div>
+  </div>
+
+  <button class="btn-status-share" id="statusShareBtn" onclick="shareStatus()">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+    </svg>
+    <span id="statusShareBtnTxt">مشاركة التقدّم</span>
+  </button>
+
+  <div class="custom-section" id="customSection">
+    <button class="custom-toggle" id="customToggle" onclick="toggleCustom()">
+      <span id="customToggleLabel">قرأت أكثر من 5 صفحات?</span>
+      <span class="arrow">▾</span>
+    </button>
+    <div class="custom-body" id="customBody">
+      <div class="custom-row">
+        <input class="custom-input" type="number" id="customInput" min="1"
+          onkeydown="if(event.key==='Enter') applyCustom()" />
+        <button class="btn-custom" id="customBtn" onclick="applyCustom()">تسجيل</button>
+      </div>
+      <p class="custom-hint" id="customHint">أدخل عدد الصفحات التي قرأتها</p>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-side" id="undoBtn" onclick="undo()" title="تراجع">−</button>
+    <button class="btn btn-main btn-label" id="mainBtn">+ قرأت 5 صفحات</button>
+    <button class="btn btn-side" id="advBtn"  onclick="advance()">+</button>
+  </div>
+
+  <p class="save-hint" id="saveHint"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Translations ───────────────────────────────────────────────────
+const T = {
+  ar: {
+    dir:'rtl', locale:'ar-SA-u-nu-latn',
+    eyebrow:'تقدّم القراءة', titleMain:'متتبّع', titleEm:'القراءة',
+    settingsPanelTitle:'إعدادات الكتاب',
+    labelCurrent:'الصفحة الحالية', labelTotal:'آخر صفحة', labelStep:'صفحات يومياً',
+    labelLang:'اللغة', apply:'تطبيق',
+    note:'الحفظ في المتصفح · "مشاركة" لإرسال الكتاب',
+    btnSettings:'الإعدادات', btnShare:'مشاركة التطبيق',
+    counterLabel:'الصفحة الحالية', progressLbl:'نسبة التقدّم',
+    todayLbl:'اقرأ اليوم', dailyLbl:'يومياً',
+    leftLbl:'صفحات متبقية', daysLbl:'أيام حتى النهاية',
+    finishBy:'يختم في',
+    labelPersonal:'معلومات شخصية', labelName:'الاسم', labelGroup:'الصحبة',
+    customMore: n=>`قرأت أكثر من ${n} صفحات؟`,
+    customBtn:'تسجيل', customHint:'أدخل عدد الصفحات التي قرأتها', customPlaceholder:'مثال: 12',
+    mainBtn: n=>`+ قرأت ${n} صفحات`, pagesUnit: n=>`${n} صفحات`,
+    doneTitle:'أحسنت! 🎉', doneSub:'لقد أنهيت الكتاب كاملاً',
+    doneBadgeText:'✓ قرأت اليوم',
+    saved:'✓ تم الحفظ', copied:'✓ تم نسخ الرابط — أرسله لأصدقائك!', undoTitle:'تراجع',
+    shareText:'تابع تقدّمك في قراءة الكتاب',
+    statusShareBtn:'مشاركة التقدّم',
+    whatsappGroup:'الصحبة'
+  },
+  en: {
+    dir:'ltr', locale:'en-US',
+    eyebrow:'Reading Progress', titleMain:'Reading', titleEm:'Tracker',
+    settingsPanelTitle:'Book Settings',
+    labelCurrent:'Current Page', labelTotal:'Last Page', labelStep:'Pages / Day',
+    labelLang:'Language', apply:'Apply',
+    note:'Saved in browser · Use "Share" to send the book',
+    btnSettings:'Settings', btnShare:'Share App',
+    counterLabel:'Current Page', progressLbl:'Progress',
+    todayLbl:'Read Today', dailyLbl:'Daily',
+    leftLbl:'Pages Left', daysLbl:'Days to Finish',
+    finishBy:'Finish by',
+    labelPersonal:'Personal Info', labelName:'Name', labelGroup:'Group',
+    customMore: n=>`Read more than ${n} pages?`,
+    customBtn:'Log', customHint:'Enter the number of pages you read', customPlaceholder:'e.g. 12',
+    mainBtn: n=>`+ Read ${n} pages`, pagesUnit: n=>`${n} pages`,
+    doneTitle:'Well done! 🎉', doneSub:"You've finished the entire book",
+    doneBadgeText:'✓ Read today',
+    saved:'✓ Saved', copied:'✓ Link copied — share with friends!', undoTitle:'Undo',
+    shareText:'Track your reading progress together',
+    statusShareBtn:'Share Progress',
+    whatsappGroup:'Gruppe/Sahba'
+  },
+  de: {
+    dir:'ltr', locale:'de-DE',
+    eyebrow:'Lesefortschritt', titleMain:'Lese-', titleEm:'Tracker',
+    settingsPanelTitle:'Bucheinstellungen',
+    labelCurrent:'Aktuelle Seite', labelTotal:'Letzte Seite', labelStep:'Seiten täglich',
+    labelLang:'Sprache', apply:'Anwenden',
+    note:'Im Browser gespeichert · „Teilen" zum Weiterschicken',
+    btnSettings:'Einstellungen', btnShare:'App teilen',
+    counterLabel:'Aktuelle Seite', progressLbl:'Fortschritt',
+    todayLbl:'Heute lesen', dailyLbl:'Täglich',
+    leftLbl:'Seiten übrig', daysLbl:'Tage bis Ende',
+    finishBy:'Fertig am',
+    labelPersonal:'Persönliche Angaben', labelName:'Name', labelGroup:'Gruppe (Sahba)',
+    customMore: n=>`Mehr als ${n} Seiten gelesen?`,
+    customBtn:'Eintragen', customHint:'Anzahl gelesener Seiten eingeben', customPlaceholder:'z.B. 12',
+    mainBtn: n=>`+ ${n} Seiten gelesen`, pagesUnit: n=>`${n} Seiten`,
+    doneTitle:'Geschafft! 🎉', doneSub:'Du hast das Buch fertig gelesen',
+    doneBadgeText:'✓ Heute gelesen',
+    saved:'✓ Gespeichert', copied:'✓ Link kopiert — jetzt teilen!', undoTitle:'Rückgängig',
+    shareText:'Verfolge deinen Lesefortschritt',
+    statusShareBtn:'Fortschritt teilen',
+    whatsappGroup:'Gruppe'
+  },
+  fr: {
+    dir:'ltr', locale:'fr-FR',
+    eyebrow:'Progression de lecture', titleMain:'Suivi de', titleEm:'lecture',
+    settingsPanelTitle:'Paramètres du livre',
+    labelCurrent:'Page actuelle', labelTotal:'Dernière page', labelStep:'Pages par jour',
+    labelLang:'Paramètres', apply:'Appliquer',
+    note:'Sauvegardé dans le navigateur · « Partager » pour envoyer',
+    btnSettings:'Paramètres', btnShare:'Partager l\'app',
+    counterLabel:'Page actuelle', progressLbl:'Progression',
+    todayLbl:"Lire aujourd'hui", dailyLbl:'Par jour',
+    leftLbl:'Pages restantes', daysLbl:'Jours restants',
+    finishBy:'Terminé le',
+    labelPersonal:'Informations personnelles', labelName:'Nom', labelGroup:'Groupe (Sahba)',
+    customMore: n=>`Lu plus de ${n} pages ?`,
+    customBtn:'Enregistrer', customHint:'Entrez le nombre de pages lues', customPlaceholder:'ex : 12',
+    mainBtn: n=>`+ ${n} pages lues`, pagesUnit: n=>`${n} pages`,
+    doneTitle:'Bravo ! 🎉', doneSub:'Vous avez terminé le livre entier',
+    doneBadgeText:'✓ Lu aujourd\'hui',
+    saved:'✓ Sauvegardé', copied:'✓ Lien copié — partagez-le !', undoTitle:'Annuler',
+    shareText:'Suivez votre progression de lecture',
+    statusShareBtn:'Partager la progression',
+    whatsappGroup:'Groupe'
+  },
+  es: {
+    dir:'ltr', locale:'es-ES',
+    eyebrow:'Progreso de lectura', titleMain:'Seguimiento de', titleEm:'leer',
+    settingsPanelTitle:'Configuración del libro',
+    labelCurrent:'Página actual', labelTotal:'Última página', labelStep:'Páginas por día',
+    labelLang:'Idioma', apply:'Aplicar',
+    note:'Guardado en el navegador · Usa "Compartir" para enviar',
+    btnSettings:'Configuración', btnShare:'Compartir app',
+    counterLabel:'Página actual', progressLbl:'Progreso',
+    todayLbl:'Leer hoy', dailyLbl:'Por día',
+    leftLbl:'Páginas restantes', daysLbl:'Días para terminar',
+    finishBy:'Terminar el',
+    labelPersonal:'Información personal', labelName:'Nombre', labelGroup:'Grupo (Sahba)',
+    customMore: n=>`¿Leíste más de ${n} páginas?`,
+    customBtn:'Registrar', customHint:'Ingresa el número de páginas leídas', customPlaceholder:'ej: 12',
+    mainBtn: n=>`+ ${n} páginas leídas`, pagesUnit: n=>`${n} páginas`,
+    doneTitle:'¡Bien hecho! 🎉', doneSub:'Has terminado el libro completo',
+    doneBadgeText:'✓ Leído hoy',
+    saved:'✓ Guardado', copied:'✓ Enlace copiado — ¡compártelo!', undoTitle:'Deshacer',
+    shareText:'Sigue tu progreso de lectura',
+    statusShareBtn:'Compartir progreso',
+    whatsappGroup:'Grupo'
+  },
+  it: {
+    dir:'ltr', locale:'it-IT',
+    eyebrow:'Progresso di lettura', titleMain:'Lettura', titleEm:'Tracker',
+    settingsPanelTitle:'Impostazioni libro',
+    labelCurrent:'Pagina attuale', labelTotal:'Ultima pagina', labelStep:'Pagine al giorno',
+    labelLang:'Atteggiamento', apply:'Applica',
+    note:'Salvato nel browser · Usa "Condividi" per inviare',
+    btnSettings:'Impostazioni', btnShare:'Condividi app',
+    counterLabel:'Pagina attuale', progressLbl:'Progresso',
+    todayLbl:'Leggi oggi', dailyLbl:'Al giorno',
+    leftLbl:'Pagine rimaste', daysLbl:'Giorni alla fine',
+    finishBy:'Finire il',
+    labelPersonal:'Informazioni personali', labelName:'Nome', labelGroup:'Gruppo (Sahba)',
+    customMore: n=>`Letto più di ${n} pagine?`,
+    customBtn:'Registra', customHint:'Inserisci il numero di pagine lette', customPlaceholder:'es. 12',
+    mainBtn: n=>`+ ${n} pagine lette`, pagesUnit: n=>`${n} pagine`,
+    doneTitle:'Bravo! 🎉', doneSub:'Hai finito il livre intero',
+    doneBadgeText:'✓ Letto oggi',
+    saved:'✓ Salvato', copied:'✓ Link copiato — condividilo!', undoTitle:'Annulla',
+    shareText:'Segui il tuo progresso di lettura',
+    statusShareBtn:'Condividi progresso',
+    whatsappGroup:'Gruppo'
+  },
+};
+
+// ── State ─────────────────────────────────────────────────────────
+const params   = new URLSearchParams(location.search);
+const urlTotal = params.get('total');
+const urlStep  = params.get('step');
+const bookKey  = urlTotal ? `bt_${urlTotal}` : 'bt_default';
+
+let lang      = localStorage.getItem('bt_lang')                || 'ar';
+let userName  = localStorage.getItem('bt_name')               || '';
+let userGroup = localStorage.getItem('bt_group')              || '';
+let step      = parseInt(urlStep  || localStorage.getItem(bookKey+'_step')  || '5');
+let total     = parseInt(urlTotal || localStorage.getItem(bookKey+'_total') || '485');
+let seite     = parseInt(localStorage.getItem(bookKey+'_seite')             || '0');
+let history   = JSON.parse(localStorage.getItem(bookKey+'_history')         || '[]');
+let settingsOpen = false, customOpen = false;
+let todayFrom = parseInt(localStorage.getItem(bookKey+'_todayFrom') || '0');
+let todayTo   = parseInt(localStorage.getItem(bookKey+'_todayTo')   || '0');
+
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function readToday() { return localStorage.getItem(bookKey+'_lastRead') === todayStr(); }
+
+// ── Dates ─────────────────────────────────────────────────────────
+function getReadingDate() {
+  const d = new Date();
+  if (readToday()) d.setDate(d.getDate() + 1);
+  return d;
+}
+
+function getFinishDate(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d;
+}
+
+function fmtDate(date, locale, opts) {
+  return date.toLocaleDateString(locale, opts);
+}
+
+// ── Language ──────────────────────────────────────────────────────
+function setLang(l) {
+  lang = l;
+  localStorage.setItem('bt_lang', l);
+  document.documentElement.lang = l;
+  document.documentElement.dir  = T[l].dir;
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.lang === l)
+  );
+  render();
+}
+
+// ── Save ──────────────────────────────────────────────────────────
+function save() {
+  localStorage.setItem(bookKey+'_step',    step);
+  localStorage.setItem(bookKey+'_total',   total);
+  localStorage.setItem(bookKey+'_seite',   seite);
+  localStorage.setItem(bookKey+'_history', JSON.stringify(history));
+  localStorage.setItem(bookKey+'_todayFrom', todayFrom);
+  localStorage.setItem(bookKey+'_todayTo',   todayTo);
+  localStorage.setItem('bt_name',   userName);
+  localStorage.setItem('bt_group',  userGroup);
+  const h = document.getElementById('saveHint');
+  h.textContent = T[lang].saved;
+  h.classList.add('show');
+  clearTimeout(h._t);
+  h._t = setTimeout(()=>h.classList.remove('show'), 1800);
+}
+
+// ── Render ────────────────────────────────────────────────────────
+function render() {
+  const t      = T[lang];
+  const locale = t.locale;
+  const pct    = total > 0 ? Math.min((seite/total)*100, 100) : 0;
+  const left   = Math.max(total - seite, 0);
+  const days   = left > 0 ? Math.ceil(left/step) : 0;
+  const from   = seite + 1;
+  const to     = Math.min(seite + step, total);
+  const fertig = seite >= total;
+  const doneT  = readToday();
+
+  const map = {
+    eyebrow:t.eyebrow, titleMain:t.titleMain, titleEm:t.titleEm,
+    settingsPanelTitle:t.settingsPanelTitle, labelCurrent:t.labelCurrent,
+    labelTotal:t.labelTotal, labelStep:t.labelStep, labelLang:t.labelLang,
+    applyBtn:t.apply, settingsNote:t.note, settingsBtnTxt:t.btnSettings,
+    shareBtnTxt:t.btnShare, counterLabel:t.counterLabel, progressLblEl:t.progressLbl,
+    todayLblEl:t.todayLbl, leftLblEl:t.leftLbl,
+    daysLblEl:t.daysLbl, customBtn:t.customBtn, customHint:t.customHint,
+    doneTitleEl:t.doneTitle, doneSubEl:t.doneSub, finishLblEl:t.finishBy,
+    statusShareBtnTxt:t.statusShareBtn, labelPersonal:t.labelPersonal, 
+    labelName:t.labelName, labelGroup:t.labelGroup
+  };
+  Object.entries(map).forEach(([id,txt]) => { const e=document.getElementById(id); if(e) e.textContent=txt; });
+
+  document.getElementById('undoBtn').title             = t.undoTitle;
+  document.getElementById('customInput').placeholder   = t.customPlaceholder;
+
+  // Dynamic values
+  document.getElementById('seiteNum').textContent          = seite;
+  document.getElementById('totalNum').textContent          = total;
+  document.getElementById('pctLabel').textContent          = pct.toFixed(1)+' %';
+  document.getElementById('fillBar').style.width           = pct.toFixed(2)+'%';
+  document.getElementById('leftVal').textContent           = left;
+  document.getElementById('daysVal').textContent           = fertig ? '✓' : days;
+  document.getElementById('todayPages').textContent        = from === to ? `${from}` : `${from} – ${to}`;
+  document.getElementById('mainBtn').textContent           = t.mainBtn(step);
+  document.getElementById('customToggleLabel').textContent = t.customMore(step);
+
+  // "Done today" styling
+  document.getElementById('todayBlock').classList.toggle('done-today', doneT);
+
+  // Finish date
+  if (!fertig && days > 0) {
+    const fin = getFinishDate(days);
+    document.getElementById('finishDateEl').textContent =
+      fmtDate(fin, locale, {day:'numeric', month:'long', year:'numeric'});
+    document.getElementById('finishRow').style.display = 'flex';
+  } else {
+    document.getElementById('finishRow').style.display = 'none';
+  }
+
+  // Visibility
+  document.getElementById('todayBlock').style.display    = fertig ? 'none'  : 'block';
+  document.getElementById('doneBanner').style.display    = fertig ? 'block' : 'none';
+  document.getElementById('customSection').style.display = fertig ? 'none'  : 'block';
+  
+  const advBtn = document.getElementById('advBtn');
+  if (advBtn) advBtn.disabled = fertig;
+  document.getElementById('undoBtn').disabled  = history.length === 0;
+}
+
+function pop() {
+  const el = document.getElementById('seiteNum');
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+}
+
+// ── Actions ───────────────────────────────────────────────────────
+function markReadToday() {
+  localStorage.setItem(bookKey+'_lastRead', todayStr());
+}
+
+// ── Hizb Calculation ──────────────────────────────────────────────
+function advance() {
+  if (seite >= total) return;
+  const prev = seite;
+  history.push(seite); seite = Math.min(seite + step, total);
+  todayFrom = prev + 1; todayTo = seite;
+  markReadToday(); save(); render(); pop();
+}
+function undo() {
+  if (!history.length) return;
+  seite = history.pop();
+  todayFrom = 0; todayTo = 0;
+  save(); render(); pop();
+}
+function applyCustom() {
+  const n = parseInt(document.getElementById('customInput').value, 10);
+  if (isNaN(n) || n <= 0) return;
+  const prev = seite;
+  history.push(seite); seite = Math.min(seite + n, total);
+  todayFrom = prev + 1; todayTo = seite;
+  document.getElementById('customInput').value = '';
+  toggleCustom(false); markReadToday(); save(); render(); pop();
+}
+function toggleCustom(force) {
+  customOpen = force===false ? false : !customOpen;
+  document.getElementById('customBody').classList.toggle('open', customOpen);
+  document.getElementById('customToggle').classList.toggle('open', customOpen);
+}
+function overlayClose(e) {
+  if (e.target === document.getElementById('settingsOverlay')) toggleSettings();
+}
+function toggleSettings() {
+  settingsOpen = !settingsOpen;
+  document.getElementById('settingsOverlay').classList.toggle('open', settingsOpen);
+  document.getElementById('settingsBtn').classList.toggle('active', settingsOpen);
+  if (settingsOpen) {
+    document.getElementById('inputSeite').value = seite;
+    document.getElementById('inputTotal').value = total;
+    document.getElementById('inputStep').value  = step;
+    document.getElementById('inputName').value  = userName;
+    document.getElementById('inputGroup').value = userGroup;
+  }
+}
+function applySettings() {
+  const ns = parseInt(document.getElementById('inputSeite').value,10);
+  const nt = parseInt(document.getElementById('inputTotal').value,10);
+  const np = parseInt(document.getElementById('inputStep').value,10);
+  userName  = document.getElementById('inputName').value.trim();
+  userGroup = document.getElementById('inputGroup').value.trim();
+  if (!isNaN(nt)&&nt>0) total=nt;
+  if (!isNaN(np)&&np>0) step=np;
+  if (!isNaN(ns)&&ns>=0) { if(ns!==seite) history=[]; seite=Math.min(ns,total); }
+  toggleSettings(); save(); render(); pop();
+}
+
+function formatHizbRange(fromPage, toPage) {
+  if (!fromPage || !toPage || fromPage > toPage) return '';
+  const maxT       = (h) => h === 1 ? 8 : 8;
+  const hizbEndPg  = (h) => h === 1 ? 10 : 10 + (h - 1) * 8;
+
+  const lines = [];
+  let page = fromPage;
+
+  while (page <= toPage) {
+    const s = getHizbThumn(page);
+    if (!s) break;
+
+    const endPage = Math.min(toPage, hizbEndPg(s.hizb));
+    const e       = getHizbThumn(endPage);
+
+    if (s.thumn === 1 && e.thumn === maxT(s.hizb)) {
+      lines.push(`📖 الحزب ${s.hizb}`);
+    }
+    else if (s.thumn === e.thumn) {
+      lines.push(`📖 ثمن ${s.thumn} من الحزب ${s.hizb}`);
+    }
+    else {
+      lines.push(`📖 ثمن ${s.thumn}-${e.thumn} من الحزب ${s.hizb}`);
+    }
+    page = hizbEndPg(s.hizb) + 1;
+  }
+  return lines.join('\n');
+}
+
+function getHizbThumn(page) {
+  if (page <= 0) return null;
+  
+  if (page <= 10) {
+    if (page >= 1 && page <= 3) {
+      return { hizb: 1, thumn: 1 };
+    }
+    return { hizb: 1, thumn: page - 2 };
+  }
+  
+  const after = page - 10;
+  return {
+    hizb:  Math.floor((after - 1) / 8) + 2,
+    thumn: ((after - 1) % 8) + 1,
+  };
+}
+
+function shareStatus() {
+  const t      = T[lang];
+  const locale = t.locale;
+  const pct    = total > 0 ? Math.min((seite/total)*100,100) : 0;
+  const left   = Math.max(total-seite,0);
+  const days   = left>0 ? Math.ceil(left/step) : 0;
+  const from   = seite+1;
+  const to     = Math.min(seite+step,total);
+  const fin    = getFinishDate(days);
+  const finStr = fmtDate(fin, locale, {day:'numeric',month:'long',year:'numeric'});
+  const today  = fmtDate(new Date(), locale, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+  const rangeFrom = todayFrom > 0 ? todayFrom : (seite > 0 ? seite : from);
+  const rangeTo   = todayTo   > 0 ? todayTo   : (seite > 0 ? seite : to);
+  const hizbRange = formatHizbRange(rangeFrom, rangeTo);
+  const hizbLine  = hizbRange ? `${hizbRange}\n` : '';
+  const dua = '\nاللهم أعنا على ذكرك وشكرك وحسن عبادتك 🤲';
+
+  // Header Construction
+  let headerBlock = `🗓️ ${today}\n`;
+  if (userName)  headerBlock += `👤 ${userName}\n`;
+  if (userGroup) headerBlock += `👥 ${t.whatsappGroup}: ${userGroup}\n`;
+
+  const rest = {
+    ar: `📄 الصفحة: ${seite} / ${total}\n📊 التقدّم: ${pct.toFixed(1)} %\n🏁 يختم في: ${finStr}\n📉 المتبقي: ${left} صفحة · ${days} يوماً${dua}`,
+    en: `📄 Page: ${seite} / ${total}\n📊 Progress: ${pct.toFixed(1)} %\n🏁 Finish by: ${finStr}\n📉 Left: ${left} pages · ${days} days${dua}`,
+    de: `📄 Seite: ${seite} / ${total}\n📊 Fortschritt: ${pct.toFixed(1)} %\n🏁 Fertig am: ${finStr}\n📉 Noch: ${left} Seiten · ${days} Tage${dua}`,
+    fr: `📄 Page : ${seite} / ${total}\n📊 Progression : ${pct.toFixed(1)} %\n🏁 Terminé le : ${finStr}\n📉 Restant : ${left} pages · ${days} jours${dua}`,
+    es: `📄 Página: ${seite} / ${total}\n📊 Progreso: ${pct.toFixed(1)} %\n🏁 Terminar el: ${finStr}\n📉 Restante: ${left} páginas · ${days} días${dua}`,
+    it: `📄 Pagina: ${seite} / ${total}\n📊 Progresso: ${pct.toFixed(1)} %\n🏁 Finire il: ${finStr}\n📉 Rimaste: ${left} pagine · ${days} giorni${dua}`,
+  };
+
+  const msgs = {};
+  ['ar','en','de','fr','es','it'].forEach(l => {
+    msgs[l] = `${headerBlock}${hizbLine}━━━━━━━━━━━━\n${rest[l]}`;
+  });
+
+  const text = msgs[lang] || msgs.en;
+  if (navigator.share) {
+    navigator.share({ text }).catch(err => { if (err.name !== 'AbortError') fallbackShare(text); });
+  } else if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(t.copied));
+  } else {
+    window.prompt('', text);
+  }
+}
+
+function shareLink() {
+  const url = 'https://khatmati.de/';
+  const t   = T[lang];
+  if (navigator.share) {
+    navigator.share({ title: t.btnShare, text: t.shareText, url })
+      .catch(err => { if (err.name !== 'AbortError') fallbackShare(url); });
+  } else if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(url).then(() => showToast(t.copied)).catch(() => fallbackShare(url));
+  } else {
+    fallbackShare(url);
+  }
+}
+function fallbackShare(url) { window.prompt('URL:', url); }
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ── Init ──────────────────────────────────────────────────────────
+setLang(lang);
+</script>
+</body>
+</html>
