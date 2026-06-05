@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="120" fill="#a06820"/>
+  
+  <path d="M256 148 C216 124 148 126 96 143 C83 148 78 158 78 172 L78 368 C78 382 89 388 102 383 C150 366 208 368 256 390 C304 368 362 366 410 383 C423 388 434 382 434 368 L434 172 C434 158 429 148 416 143 C364 126 296 124 256 148Z" fill="#faf5ec"/>
+  
+  <line x1="256" y1="148" x2="256" y2="390" stroke="#d4a85a" stroke-width="10"/>
+  
+  <line x1="112" y1="198" x2="232" y2="190" stroke="#c8913a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="112" y1="230" x2="232" y2="224" stroke="#c8913a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="112" y1="260" x2="220" y2="255" stroke="#c8913a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="112" y1="290" x2="232" y2="286" stroke="#c8913a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="112" y1="320" x2="215" y2="317" stroke="#c8913a" stroke-width="8" stroke-linecap="round"/>
+  
+  <line x1="280" y1="190" x2="400" y2="198" stroke="#c8913a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="280" y1="224" x2="400" y2="230" stroke="#c8913a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="280" y1="255" x2="392" y2="260" stroke="#c8913a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="280" y1="286" x2="400" y2="290" stroke="#c8913a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="280" y1="317" x2="385" y2="320" stroke="#c8913a" stroke-width="8" stroke-linecap="round"/>
+</svg>
