@@ -4,19 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Reading Tracker</title>
+  
+  <!-- PWA & Home-Bildschirm Einstellungen im Stil der funktionierenden App -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Lese-Tracker">
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#a06820" />
+
+  <!-- Das passende beige-braune Buch-Icon (Direkt eingebettet als UTF8-Text für Android & iOS) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='120' fill='%23a06820'/><path d='M256 148 C216 124 148 126 96 143 C83 148 78 158 78 172 L78 368 C78 382 89 388 102 383 C150 366 208 368 256 390 C304 368 362 366 410 383 C423 388 434 382 434 368 L434 172 C434 158 429 148 416 143 C364 126 296 124 256 148Z' fill='%23faf5ec'/><line x1='256' y1='148' x2='256' y2='390' stroke='%23d4a85a' stroke-width='10'/><line x1='112' y1='198' x2='232' y2='190' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='112' y1='230' x2='232' y2='224' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='112' y1='260' x2='220' y2='255' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/><line x1='112' y1='290' x2='232' y2='286' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='112' y1='320' x2='215' y2='317' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/><line x1='280' y1='190' x2='400' y2='198' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='280' y1='224' x2='400' y2='230' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='280' y1='255' x2='392' y2='260' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/><line x1='280' y1='286' x2='400' y2='290' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='280' y1='317' x2='385' y2='320' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='120' fill='%23a06820'/><path d='M256 148 C216 124 148 126 96 143 C83 148 78 158 78 172 L78 368 C78 382 89 388 102 383 C150 366 208 368 256 390 C304 368 362 366 410 383 C423 388 434 382 434 368 L434 172 C434 158 429 148 416 143 C364 126 296 124 256 148Z' fill='%23faf5ec'/><line x1='256' y1='148' x2='256' y2='390' stroke='%23d4a85a' stroke-width='10'/><line x1='112' y1='198' x2='232' y2='190' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='112' y1='230' x2='232' y2='224' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='112' y1='260' x2='220' y2='255' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/><line x1='112' y1='290' x2='232' y2='286' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='112' y1='320' x2='215' y2='317' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/><line x1='280' y1='190' x2='400' y2='198' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='280' y1='224' x2='400' y2='230' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='280' y1='255' x2='392' y2='260' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/><line x1='280' y1='286' x2='400' y2='290' stroke='%23c8913a' stroke-width='10' stroke-linecap='round'/><line x1='280' y1='317' x2='385' y2='320' stroke='%23c8913a' stroke-width='8' stroke-linecap='round'/></svg>">
+
+  <!-- Das Manifest ebenfalls als inline-utf8 Code passend für Android -->
+  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Reading%20Tracker%22%2C%22short_name%22%3A%22Lese-Tracker%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f0e8d8%22%2C%22theme_color%22%3A%22%23a06820%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27120%27%20fill%3D%27%23a06820%27%2F%3E%3Cpath%20d%3D%27M256%20148%20C216%20124%20148%20126%2096%20143%20C83%20148%2078%20158%2078%20172%20L78%20368%20C78%20382%2089%20388%20102%20383%20C150%20366%20208%20368%20256%20390%20C304%20368%20362%20366%20410%20383%20C423%20388%20434%20382%20434%20368%20L434%20172%20C434%20158%20429%20148%20416%20143%20C364%20126%20296%20124%20256%20148Z%27%20fill%3D%27%23faf5ec%27%2F%3E%3Cline%20x1%3D%27256%27%20y1%3D%27148%27%20x2%3D%27256%27%20y2%3D%27390%27%20stroke%3D%27%23d4a85a%27%20stroke-width%3D%2710%27%20%2F%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 
-  <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-
-  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Reading%20Tracker%22%2C%22short_name%22%3A%22Lese-Tracker%22%2C%22description%22%3A%22Multilingual%20reading%20progress%20tracker%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f0e8d8%22%2C%22theme_color%22%3A%22%23a06820%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22icon.svg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
-
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Lese-Tracker" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#a06820" />
   <style>
     :root {
       --bg:     #f0e8d8;
@@ -495,7 +500,7 @@ const T = {
     todayLbl:'اقرأ اليوم', dailyLbl:'يومياً',
     leftLbl:'صفحات متبقية', daysLbl:'أيام حتى النهاية',
     finishBy:'يختم في',
-    labelPersonal:'معلومات شخصية', labelName:'الاسم', labelYear:'الفوج', labelClass:'القسم',
+    labelPersonal:'معلومات شخصية', labelPersonal:'معلومات شخصية', labelName:'الاسم', labelYear:'الفوج', labelClass:'القسم',
     customMore: n=>`قرأت أكثر من ${n} صفحات؟`,
     customBtn:'تسجيل', customHint:'أدخل عدد الصفحات التي قرأتها', customPlaceholder:'مثال: 12',
     mainBtn: n=>`+ قرأت ${n} صفحات`, pagesUnit: n=>`${n} صفحات`,
@@ -608,7 +613,7 @@ const T = {
     labelPersonal:'Informazioni personali', labelName:'Nome', labelYear:'Promozione', labelClass:'Sezione',
     customMore: n=>`Letto più di ${n} pagine?`,
     customBtn:'Registra', customHint:'Inserisci il numero di pagine lette', customPlaceholder:'es. 12',
-    mainBtn: n=>`+ ${n} pagine lette`, pagesUnit: n=>`${n} pagine`,
+    mainBtn: n=>`+ ${n} pagine lette`, pagesUnit: n=>`${n} pages`,
     doneTitle:'Bravo! 🎉', doneSub:'Hai finito il libro intero',
     doneBadgeText:'✓ Letto oggi',
     saved:'✓ Salvato', copied:'✓ Link copiato — condividilo!', undoTitle:'Annulla',
@@ -800,10 +805,10 @@ function toggleSettings() {
 }
 function applySettings() {
   const ns = parseInt(document.getElementById('inputSeite').value,10);
-  const nt = parseInt(document.getElementById('inputTotal').value,10);
+  const mt = parseInt(document.getElementById('inputTotal').value,10);
   const np = parseInt(document.getElementById('inputStep').value,10);
   userName  = document.getElementById('inputName').value.trim();
-  if (!isNaN(nt)&&nt>0) total=nt;
+  if (!isNaN(mt)&&mt>0) total=mt;
   if (!isNaN(np)&&np>0) step=np;
   if (!isNaN(ns)&&ns>=0) { if(ns!==seite) history=[]; seite=Math.min(ns,total); }
   toggleSettings(); save(); render(); pop();
@@ -911,7 +916,7 @@ function showToast(msg) {
   clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3200);
 }
 
-// ── Service Worker inline registrieren ────────────────────────────
+// Service Worker Registrierung
 if ('serviceWorker' in navigator) {
   const swCode = `
     self.addEventListener('fetch', function(event) {
